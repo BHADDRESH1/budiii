@@ -1,0 +1,441 @@
+{
+  "bundleVersion": 1796056871289,
+  "texts": {
+    "openingEyebrow": "Someone created a little universe just for you...",
+    "openingGreeting": "Hey My Love ❤️",
+    "openingSubtext": "I have something special for you...",
+    "openingButton": "Open Your Surprise ❤️",
+    "firstMessageHeading": "\"Ee Chinna Prapancham Neekosame Budii amma ❤️\"",
+    "firstMessageBody": "Naa budii, ninnu entha premistunnano cheppadaniki naa daggara unna maatale saripovatledu. Kaani neekosam edo oka special thing create cheyyali anipinchindi. Nuvvu naaku entha precious oo, naa life lo neeku entha special place undo eppatiki gurthundipovali.\nIkkada unna prati photo, prati video, prati chinna message lo naa prema daagi undi. Idi just oka website maatrame kaadu bangaram... idi mana memories tho, naa prema tho nindina oka chinna prapancham. ❤️",
+    "firstMessageButton": "Let's Begin Our Story ❤️",
+    "galleryHeading": "Our Beautiful Memories",
+    "gallerySubheading": "Every frame holds a heartbeat, a quiet laugh, and a piece of our forever.",
+    "videosHeading": "Every Memory Has a Story, And Every Story Has You.",
+    "videosSubheading": "Press play whenever you want to relive the warmth of our favourite moments together.",
+    "reasonsHeading": "A Million Reasons to Love You ❤️",
+    "reasonsSubheading": "If I listed every little thing I adore about you, this page would never end.",
+    "letterHeading": "A Letter From My Heart, Just For You...",
+    "letterBody": "**Naa lovely budiii❤️**\n\nNaaku konni saarlu ontariga unnappudu, mana gurinchi alochisthe, naa life lo nuvvu undadam entha pedda adrushtamo naaku daa telusu amma .\n\nNuvvu naa life loki vachina tharvatha, naa prapanchame andhanga maaripoyindhi sniijanga amma . Nuvvu naaku entha happiness isthunnavo,  neeku kuda poorthiga theliyadhu amma  Naa life lo entha bad day unna , enta sad gaa vunna , nee chinna smile chusthe chaalu, naa badha antha marchipothanu. nuvvu naatho matladey vidhanam anni poyi happy gaa vuntanu nenu budiii .  Nee voice vintunte naa manasuki oka prashanthatha vasthundi. Nuvvu naatho maatlade prathi maata, manam kalisi gadipina prathi chinna moment, naa heart lo eppatiki cherigiponi memories ga migilipothayi amma .  \n\nNenu ninnu prathi roju happy ga unchuthanu ani promise chestunna budii . Mana madhya misunderstandings  vachina, godavalu vachina, nenu yeppudu neethone vunta budiii . Kaani okati mathram nijam, aa situations enni vachina, naa manasulo nee meedha unna prema eppatiki thaggadhu my budiii amma \n\nNee happiness lo nenu navvalani undhi. Nee dreams nijam avuthunte nee pakkana nilabadi chudali ani undhi. Nuvvu badha lo unnappudu nee maatalu vinadaniki, nee tears thudavadaniki, neeku dhairyam cheppadaniki nenu undali ani korukuntunnanu.\n\nNuvvu life lo entha dooram vellina, nee success lo nenu garvapadali. Nee failures lo ninnu odarchali. Nee kashtallo nee cheyyi vadalakunda undali. Endhukante naaku nuvvu just oka person kaadhu, naa life lo chaala special special person you are my happiness amma nuvvu vunnav ante happy happy ante nuvvu budiii . \n\nNaaku nee nunchi pedda pedda gifts avasaram ledhu. Nee chinna smile, konchem time, prema ga maatlade rendu maatalu chaalu. Naa life lo nuvvu unnava ane feeling chaalu.\n\nnuvvu naa life loki vachinanduku , nannu naakane baga chusukuntunaduku , enta sad gaa vunna  next min happy chestunanduku yeppudu navvistunanduku , inka chala vatiki asalu you are my world budii nnenu ninnu baga chusukunta amma chala jagrataga manchiga best hubby of the year koddatha . \n\nkonni sarlu nenu  chinnapilodini   ayipotha kkani nenu chala gulu boy budii yevarini yeppudu badha pettaleedu pettanu kuda amma , naa  valla feel ayyi vunte choly budiii  nijanga nenu yedhi kavali ani cheyanu amma adhe emo telidu naake i love you so much kani nenu ninnu chala yekkuvga premistunna budiii . \n\nEe prapancham lo entha mandi unna, naa manasu malli malli korukune person mathram nuvve. Naa prathi repati kalalo undalanukune ammayi nuvve. Naa life lo eppatiki special ga undipoye vyakthi nuvve amma . ❤️\n\nI LOVE YOU SO MUCH, MY Budiii. ❤️\n\n**Eppatiki nee vaadine,  \nNee prema kosam edhuru chuse nee budii hubby",
+    "dreamsHeading": "Things I Want to Experience With You",
+    "dreamsSubheading": "Every horizon feels warmer when I picture us walking toward it hand in hand.",
+    "finalHeading": "If I Had to Choose Again...",
+    "finalBody": "I would still choose you.\nIn every lifetime, in every universe, and in every version of my story, I would find my way back to you.\n\nBecause you are not just someone I love.\nYou are someone my heart feels lucky to have.",
+    "finalLoveBanner": "I LOVE YOU SO MUCH ❤️",
+    "finalSubtext": "Thank you for being my favourite person.",
+    "finalHugButton": "One More Hug? 🤗",
+    "hugOverlayMessage": "Sending you the biggest hug and a million kisses! ❤️"
+  },
+  "photos": [
+    {
+      "id": "photo-slot-1",
+      "caption": "Every time I look at you, I find another reason to smile. ❤️",
+      "dateLabel": "Memory I",
+      "isDefaultSlot": true,
+      "createdAt": 1795715835199,
+      "order": 0,
+      "imageUrl": "/gift-bundle/photo-1.jpg",
+      "thumbnailUrl": "/gift-bundle/photo-1-thumb.jpg"
+    },
+    {
+      "id": "photo-slot-2",
+      "caption": "Your smile is my favourite view in this entire world.",
+      "dateLabel": "Memory II",
+      "isDefaultSlot": true,
+      "createdAt": 1795715835199,
+      "order": 1,
+      "imageUrl": "/gift-bundle/photo-2.jpg",
+      "thumbnailUrl": "/gift-bundle/photo-2-thumb.jpg"
+    },
+    {
+      "id": "photo-slot-3",
+      "caption": "If I could save one moment forever, I would choose every moment spent with you.",
+      "dateLabel": "Memory III",
+      "isDefaultSlot": true,
+      "createdAt": 1795715835200,
+      "order": 2,
+      "imageUrl": "/gift-bundle/photo-3.jpg",
+      "thumbnailUrl": "/gift-bundle/photo-3-thumb.jpg"
+    },
+    {
+      "id": "photo-slot-4",
+      "caption": "You are not just a part of my life. You are one of the most beautiful parts of my existence.",
+      "dateLabel": "Memory IV",
+      "isDefaultSlot": true,
+      "createdAt": 1795715835200,
+      "order": 3,
+      "imageUrl": "/gift-bundle/photo-4.jpg",
+      "thumbnailUrl": "/gift-bundle/photo-4-thumb.jpg"
+    },
+    {
+      "id": "photo-slot-5",
+      "caption": "Even the simplest moments become special when they are with you.",
+      "dateLabel": "Memory V",
+      "isDefaultSlot": true,
+      "createdAt": 1795715835200,
+      "order": 4,
+      "imageUrl": "/gift-bundle/photo-5.jpg",
+      "thumbnailUrl": "/gift-bundle/photo-5-thumb.jpg"
+    },
+    {
+      "id": "photo-slot-6",
+      "caption": "My favourite memories are the ones where you are happy.",
+      "dateLabel": "Memory VI",
+      "isDefaultSlot": true,
+      "createdAt": 1795715835200,
+      "order": 5,
+      "imageUrl": "/gift-bundle/photo-6.jpg",
+      "thumbnailUrl": "/gift-bundle/photo-6-thumb.jpg"
+    },
+    {
+      "id": "photo-2e633577-614f-47b7-a13e-8c69218e195d",
+      "caption": "Another precious memory I never want to forget. ❤️",
+      "dateLabel": "Memory #7",
+      "isDefaultSlot": false,
+      "createdAt": 1795715835206,
+      "order": 6,
+      "imageUrl": "/gift-bundle/photo-7.jpg",
+      "thumbnailUrl": "/gift-bundle/photo-7-thumb.jpg"
+    },
+    {
+      "id": "photo-4f9338c1-7063-4da0-8aad-8c9ea1c6e027",
+      "caption": "Another precious memory I never want to forget. ❤️",
+      "dateLabel": "Memory #8",
+      "isDefaultSlot": false,
+      "createdAt": 1795715835207,
+      "order": 7,
+      "imageUrl": "/gift-bundle/photo-8.jpg",
+      "thumbnailUrl": "/gift-bundle/photo-8-thumb.jpg"
+    },
+    {
+      "id": "photo-d23c5a52-11fd-4e61-ae62-ebf16051a2b3",
+      "caption": "Another precious memory I never want to forget. ❤️",
+      "dateLabel": "Memory #9",
+      "isDefaultSlot": false,
+      "createdAt": 1795715835208,
+      "order": 8,
+      "imageUrl": "/gift-bundle/photo-9.jpg",
+      "thumbnailUrl": "/gift-bundle/photo-9-thumb.jpg"
+    },
+    {
+      "id": "photo-8406daf3-5f65-435b-9f77-c8b36f256160",
+      "caption": "Another precious memory I never want to forget. ❤️",
+      "dateLabel": "Memory #10",
+      "isDefaultSlot": false,
+      "createdAt": 1795715996310,
+      "order": 9,
+      "imageUrl": "/gift-bundle/photo-10.jpg",
+      "thumbnailUrl": "/gift-bundle/photo-10-thumb.jpg"
+    },
+    {
+      "id": "photo-425d54eb-85b0-4b48-abe9-0228a26145e6",
+      "caption": "Another precious memory I never want to forget. ❤️",
+      "dateLabel": "Memory #11",
+      "isDefaultSlot": false,
+      "createdAt": 1795716004157,
+      "order": 10,
+      "imageUrl": "/gift-bundle/photo-11.jpg",
+      "thumbnailUrl": "/gift-bundle/photo-11-thumb.jpg"
+    },
+    {
+      "id": "photo-1808e66b-5e48-40f4-86f3-fd9844512d6e",
+      "caption": "Another precious memory I never want to forget. ❤️",
+      "dateLabel": "Memory #12",
+      "isDefaultSlot": false,
+      "createdAt": 1795716029550,
+      "order": 11,
+      "imageUrl": "/gift-bundle/photo-12.jpg",
+      "thumbnailUrl": "/gift-bundle/photo-12-thumb.jpg"
+    },
+    {
+      "id": "photo-1f6e281a-b02f-46de-a4dc-6b2bc6486ffb",
+      "caption": "Another precious memory I never want to forget. ❤️",
+      "dateLabel": "Memory #13",
+      "isDefaultSlot": false,
+      "createdAt": 1795716042719,
+      "order": 12,
+      "imageUrl": "/gift-bundle/photo-13.jpg",
+      "thumbnailUrl": "/gift-bundle/photo-13-thumb.jpg"
+    },
+    {
+      "id": "photo-f83eb3b9-c8d5-4868-9660-91f30cc8ff33",
+      "caption": "Another precious memory I never want to forget. ❤️",
+      "dateLabel": "Memory #14",
+      "isDefaultSlot": false,
+      "createdAt": 1795716050918,
+      "order": 13,
+      "imageUrl": "/gift-bundle/photo-14.jpg",
+      "thumbnailUrl": "/gift-bundle/photo-14-thumb.jpg"
+    },
+    {
+      "id": "photo-c7ebd7f4-e711-4d29-8510-69b49b748032",
+      "caption": "Another precious memory I never want to forget. ❤️",
+      "dateLabel": "Memory #15",
+      "isDefaultSlot": false,
+      "createdAt": 1795716068416,
+      "order": 14,
+      "imageUrl": "/gift-bundle/photo-15.jpg",
+      "thumbnailUrl": "/gift-bundle/photo-15-thumb.jpg"
+    },
+    {
+      "id": "photo-634338f7-2aa8-4cc3-be75-ec9d1c8b2757",
+      "caption": "Another precious memory I never want to forget. ❤️",
+      "dateLabel": "Memory #16",
+      "isDefaultSlot": false,
+      "createdAt": 1795716113412,
+      "order": 15,
+      "imageUrl": "/gift-bundle/photo-16.jpg",
+      "thumbnailUrl": "/gift-bundle/photo-16-thumb.jpg"
+    },
+    {
+      "id": "photo-903d5ab3-2107-4196-91c4-cff4c8567517",
+      "caption": "Another precious memory I never want to forget. ❤️",
+      "dateLabel": "Memory #17",
+      "isDefaultSlot": false,
+      "createdAt": 1795716128038,
+      "order": 16,
+      "imageUrl": "/gift-bundle/photo-17.jpg",
+      "thumbnailUrl": "/gift-bundle/photo-17-thumb.jpg"
+    }
+  ],
+  "videos": [
+    {
+      "id": "video-slot-1",
+      "title": "Our Favourite Moments",
+      "description": "Some moments deserve to be watched again and again.",
+      "isDefaultSlot": true,
+      "createdAt": 1795716629115,
+      "order": 0,
+      "durationSeconds": 40.116833,
+      "videoUrl": "/gift-bundle/video-1.mp4",
+      "posterUrl": "/gift-bundle/video-1-poster.jpg"
+    },
+    {
+      "id": "video-slot-2",
+      "title": "Pieces of Happiness",
+      "description": "These aren't just videos. These are pieces of happiness that I want to keep forever.",
+      "isDefaultSlot": true,
+      "createdAt": 1795716637697,
+      "order": 1,
+      "durationSeconds": 24.106667,
+      "videoUrl": "/gift-bundle/video-2.mp4",
+      "posterUrl": "/gift-bundle/video-2-poster.jpg"
+    },
+    {
+      "id": "video-bf07ab3b-0a93-4555-939d-4d44e433c263",
+      "title": "A Frame Full of Love",
+      "description": "Every second in this clip is a reminder of how bright life feels when you are beside me.",
+      "durationSeconds": 21.456089,
+      "isDefaultSlot": false,
+      "createdAt": 1795716796493,
+      "order": 2,
+      "videoUrl": "/gift-bundle/video-3.mp4",
+      "posterUrl": "/gift-bundle/video-3-poster.jpg"
+    },
+    {
+      "id": "video-0c90656f-832a-4285-89b6-78a498c90e7b",
+      "title": "Captured Heartbeats",
+      "description": "If I could bottle this feeling and replay it forever, I would watch it every single day.",
+      "durationSeconds": 57.123,
+      "isDefaultSlot": false,
+      "createdAt": 1795716796494,
+      "order": 3,
+      "videoUrl": "/gift-bundle/video-4.mp4",
+      "posterUrl": "/gift-bundle/video-4-poster.jpg"
+    }
+  ],
+  "reasons": [
+    {
+      "id": "reason-1",
+      "text": "Your beautiful smile.",
+      "order": 0
+    },
+    {
+      "id": "reason-2",
+      "text": "The way you make my ordinary days special.",
+      "order": 1
+    },
+    {
+      "id": "reason-3",
+      "text": "Your cute little expressions.",
+      "order": 2
+    },
+    {
+      "id": "reason-4",
+      "text": "The happiness you bring into my life.",
+      "order": 3
+    },
+    {
+      "id": "reason-5",
+      "text": "The way you make me feel loved.",
+      "order": 4
+    },
+    {
+      "id": "reason-6",
+      "text": "Your beautiful heart.",
+      "order": 5
+    },
+    {
+      "id": "reason-7",
+      "text": "Your presence makes everything feel better.",
+      "order": 6
+    },
+    {
+      "id": "reason-8",
+      "text": "Because you are simply YOU.",
+      "order": 7
+    },
+    {
+      "id": "reason-8ea51e80-a61a-4a91-b3ca-550919e9699d",
+      "text": "The softness in your voice when you are sleepy.",
+      "isCustom": false,
+      "order": 8
+    },
+    {
+      "id": "reason-848481bc-3f70-4831-9f0b-03301781a65f",
+      "text": "How my heart still skips a beat when I see your name on my phone.",
+      "isCustom": false,
+      "order": 9
+    },
+    {
+      "id": "reason-310f651c-3c66-4f32-9883-aa75cb06db17",
+      "text": "The kindness and warmth you show without even trying.",
+      "isCustom": false,
+      "order": 10
+    },
+    {
+      "id": "reason-b59bc302-bcb7-4f08-9699-a8cbd424bc69",
+      "text": "The way your eyes light up when you talk about something you love.",
+      "isCustom": false,
+      "order": 11
+    },
+    {
+      "id": "reason-4111f981-2467-4937-a41a-1a9783f0958b",
+      "text": "How safe and at home I feel whenever you are near me.",
+      "isCustom": false,
+      "order": 12
+    },
+    {
+      "id": "reason-20029647-d385-4d8c-b63d-68eb0ccd9a12",
+      "text": "Your contagious laugh that can turn any grey sky golden.",
+      "isCustom": false,
+      "order": 13
+    },
+    {
+      "id": "reason-1cac2965-8602-4fc9-a4c5-56c9ddf3ed41",
+      "text": "The way you care about the little details that others miss.",
+      "isCustom": false,
+      "order": 14
+    },
+    {
+      "id": "reason-d20347dc-e487-4b48-84bd-134047372ae1",
+      "text": "How you make me want to be the best version of myself every single day.",
+      "isCustom": false,
+      "order": 15
+    },
+    {
+      "id": "reason-1420a13f-0417-4084-849e-cee8b5275f63",
+      "text": "The little glances we share that need no words at all.",
+      "isCustom": false,
+      "order": 16
+    },
+    {
+      "id": "reason-e314f3e1-6927-4319-8e6e-a8fd6139fb9a",
+      "text": "How even silence feels full and comforting when I am with you.",
+      "isCustom": false,
+      "order": 17
+    },
+    {
+      "id": "reason-ffff285d-0a29-45dc-9eea-4f28fb707cb2",
+      "text": "Your strength, your grace, and the quiet magic you carry.",
+      "isCustom": false,
+      "order": 18
+    },
+    {
+      "id": "reason-d148cbcc-800d-4520-876b-5ab23eb0e81f",
+      "text": "Because loving you is the easiest, sweetest thing my heart has ever known.",
+      "isCustom": false,
+      "order": 19
+    },
+    {
+      "id": "reason-3a040b52-f159-45ce-87d5-3f4476230c74",
+      "text": "The little glances we share that need no words at all.",
+      "isCustom": false,
+      "order": 20
+    },
+    {
+      "id": "reason-36cabcd5-804e-4cc6-a605-0777aec42bd0",
+      "text": "How even silence feels full and comforting when I am with you.",
+      "isCustom": false,
+      "order": 21
+    },
+    {
+      "id": "reason-90e76eef-329c-4398-aa49-709490179275",
+      "text": "Your strength, your grace, and the quiet magic you carry.",
+      "isCustom": false,
+      "order": 22
+    },
+    {
+      "id": "reason-4367ab28-b0c5-4a19-a7d4-4824c5471536",
+      "text": "Because loving you is the easiest, sweetest thing my heart has ever known.",
+      "isCustom": false,
+      "order": 23
+    },
+    {
+      "id": "reason-3b5181c2-eae9-40d6-ab53-45ed2ceae607",
+      "text": "The softness in your voice when you are sleepy.",
+      "isCustom": false,
+      "order": 24
+    }
+  ],
+  "dreams": [
+    {
+      "id": "dream-1",
+      "title": "More beautiful memories together.",
+      "note": "Filling countless pages of our own little storybook.",
+      "icon": "sparkles",
+      "wished": false,
+      "order": 0
+    },
+    {
+      "id": "dream-2",
+      "title": "Watching sunsets together.",
+      "note": "Golden skies, quiet hands intertwined, and nowhere else to be.",
+      "icon": "sunset",
+      "wished": false,
+      "order": 1
+    },
+    {
+      "id": "dream-3",
+      "title": "Laughing over silly little things.",
+      "note": "Late-night giggles and inside jokes only we understand.",
+      "icon": "laugh",
+      "wished": false,
+      "order": 2
+    },
+    {
+      "id": "dream-4",
+      "title": "Travelling to beautiful places.",
+      "note": "New cities, scenic roads, and collecting memories across the map.",
+      "icon": "compass",
+      "wished": false,
+      "order": 3
+    },
+    {
+      "id": "dream-5",
+      "title": "Celebrating each other's achievements.",
+      "note": "Always cheering the loudest for every dream you chase.",
+      "icon": "award",
+      "wished": false,
+      "order": 4
+    },
+    {
+      "id": "dream-6",
+      "title": "Making countless unforgettable memories.",
+      "note": "Ordinary Tuesdays and grand adventures, all with you.",
+      "icon": "heart",
+      "wished": false,
+      "order": 5
+    }
+  ],
+  "customAudio": null
+}
