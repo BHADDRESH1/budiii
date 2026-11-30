@@ -17,6 +17,7 @@ class RomanticMusicEngine {
 
   private customAudioEl: HTMLAudioElement | null = null;
   private customAudioUrl: string | null = null;
+  private customAudioIsObjectUrl = false;
 
   // Romantic progression: Fmaj7 -> C/E -> Dm7 -> Bbmaj7 (in Hz)
   private readonly chords: number[][] = [
@@ -34,12 +35,18 @@ class RomanticMusicEngine {
     523.25, null, 440.0, null, 523.25, null,
   ];
 
-  public setCustomAudio(blob: Blob | null): void {
+  public setCustomAudio(source: Blob | string | null): void {
     const wasPlaying = this.isPlaying && !this.isMuted;
     this.stopCustomAudio();
 
-    if (blob) {
-      this.customAudioUrl = URL.createObjectURL(blob);
+    if (source) {
+      if (typeof source === 'string') {
+        this.customAudioUrl = source;
+        this.customAudioIsObjectUrl = false;
+      } else {
+        this.customAudioUrl = URL.createObjectURL(source);
+        this.customAudioIsObjectUrl = true;
+      }
       const audio = new Audio(this.customAudioUrl);
       audio.loop = true;
       audio.volume = this.isMuted ? 0 : this.isDucked ? 0.08 : 0.45;
@@ -59,8 +66,11 @@ class RomanticMusicEngine {
       this.customAudioEl = null;
     }
     if (this.customAudioUrl) {
-      URL.revokeObjectURL(this.customAudioUrl);
+      if (this.customAudioIsObjectUrl) {
+        URL.revokeObjectURL(this.customAudioUrl);
+      }
       this.customAudioUrl = null;
+      this.customAudioIsObjectUrl = false;
     }
   }
 

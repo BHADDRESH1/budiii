@@ -31,14 +31,14 @@ interface VideoTheatreProps {
   onVideoPlaybackState: (playing: boolean) => void;
 }
 
-function useBlobUrl(blob: Blob | null): string | null {
-  const url = useMemo(() => (blob ? URL.createObjectURL(blob) : null), [blob]);
+function useMediaUrl(blob: Blob | null, fallbackUrl?: string): string | null {
+  const objectUrl = useMemo(() => (blob ? URL.createObjectURL(blob) : null), [blob]);
   useEffect(() => {
     return () => {
-      if (url) URL.revokeObjectURL(url);
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [url]);
-  return url;
+  }, [objectUrl]);
+  return objectUrl || fallbackUrl || null;
 }
 
 function formatDuration(sec?: number): string {
@@ -65,8 +65,9 @@ function VideoCard({
   onUpdateMeta,
   onRemove,
 }: VideoCardProps) {
-  const posterUrl = useBlobUrl(video.posterBlob);
-  const videoPreviewUrl = useBlobUrl(video.videoBlob);
+  const posterUrl = useMediaUrl(video.posterBlob, video.posterUrl);
+  const videoPreviewUrl = useMediaUrl(video.videoBlob, video.videoUrl);
+  const hasVideo = Boolean(video.videoBlob || video.videoUrl);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [editing, setEditing] = useState(false);
   const [titleDraft, setTitleDraft] = useState(video.title);
@@ -104,7 +105,7 @@ function VideoCard({
 
       {/* Thumbnail / Empty theatre frame */}
       <div className="relative aspect-video w-full overflow-hidden bg-[radial-gradient(circle_at_center,#461026_0%,#15040b_100%)]">
-        {video.videoBlob ? (
+        {hasVideo ? (
           <>
             {videoPreviewUrl ? (
               <video
@@ -167,7 +168,7 @@ function VideoCard({
           </button>
         )}
 
-        {(video.videoBlob || editMode) && (
+        {(hasVideo || editMode) && (
           <div
             className={`absolute top-3 right-3 flex items-center gap-1.5 transition ${
               editMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
@@ -176,12 +177,12 @@ function VideoCard({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              title={video.videoBlob ? 'Replace video' : 'Upload video'}
+              title={hasVideo ? 'Replace video' : 'Upload video'}
               className="flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-white backdrop-blur-md hover:bg-[#d84c7a]"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${busy ? 'animate-spin' : ''}`} />
             </button>
-            {(video.videoBlob || !video.isDefaultSlot) && (
+            {(hasVideo || !video.isDefaultSlot) && (
               <button
                 type="button"
                 onClick={onRemove}
@@ -290,7 +291,7 @@ interface CinemaPlayerModalProps {
 }
 
 function CinemaPlayerModal({ video, onClose, onPlaybackChange }: CinemaPlayerModalProps) {
-  const videoUrl = useBlobUrl(video?.videoBlob ?? null);
+  const videoUrl = useMediaUrl(video?.videoBlob ?? null, video?.videoUrl);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);

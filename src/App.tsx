@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
+import { Check, FolderSync, Sparkles } from 'lucide-react';
 import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { BackToTop } from './components/BackToTop';
 import { DreamsSection } from './components/DreamsSection';
@@ -32,6 +32,7 @@ import type {
 } from './types/gift';
 import { musicEngine } from './utils/musicEngine';
 import {
+  isLocalSyncAvailable,
   loadGiftState,
   optimizePhotoFile,
   processVideoFile,
@@ -45,6 +46,7 @@ import {
   saveReason,
   saveTexts,
   saveVideoMemory,
+  syncGiftToProject,
 } from './utils/storage';
 
 function makeId(prefix: string): string {
@@ -69,23 +71,29 @@ export function App() {
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [burstKey, setBurstKey] = useState(0);
+  const [canSyncToProject, setCanSyncToProject] = useState(false);
+  const [syncStatus, setSyncStatus] = useState<string | null>(null);
+  const [isSyncing, setIsSyncing] = useState(false);
 
   useEffect(() => {
     let active = true;
     const minDelay = new Promise<void>((resolve) => window.setTimeout(resolve, 900));
-    Promise.all([loadGiftState(), minDelay]).then(([state]) => {
-      if (!active) return;
-      setTexts(state.texts);
-      setPhotos(state.photos);
-      setVideos(state.videos);
-      setReasons(state.reasons);
-      setDreams(state.dreams);
-      setCustomAudio(state.customAudio);
-      if (state.customAudio) {
-        musicEngine.setCustomAudio(state.customAudio.blob);
+    Promise.all([loadGiftState(), isLocalSyncAvailable(), minDelay]).then(
+      ([state, syncOk]) => {
+        if (!active) return;
+        setTexts(state.texts);
+        setPhotos(state.photos);
+        setVideos(state.videos);
+        setReasons(state.reasons);
+        setDreams(state.dreams);
+        setCustomAudio(state.customAudio);
+        setCanSyncToProject(syncOk);
+        if (state.customAudio) {
+          musicEngine.setCustomAudio(state.customAudio.blob ?? state.customAudio.url ?? null);
+        }
+        setLoading(false);
       }
-      setLoading(false);
-    });
+    );
     return () => {
       active = false;
     };
@@ -147,11 +155,13 @@ export function App() {
 
     // Fill empty slots first
     for (let i = 0; i < updated.length && fileIdx < optimizedList.length; i++) {
-      if (updated[i].imageBlob === null) {
+      if (updated[i].imageBlob === null && !updated[i].imageUrl) {
         const nextItem: PhotoMemory = {
           ...updated[i],
           imageBlob: optimizedList[fileIdx].imageBlob,
           thumbnailBlob: optimizedList[fileIdx].thumbnailBlob,
+          imageUrl: undefined,
+          thumbnailUrl: undefined,
           createdAt: Date.now(),
         };
         updated[i] = nextItem;
@@ -192,6 +202,8 @@ export function App() {
       ...existing,
       imageBlob,
       thumbnailBlob,
+      imageUrl: undefined,
+      thumbnailUrl: undefined,
       createdAt: Date.now(),
     };
     setPhotos((prev) => prev.map((p) => (p.id === id ? updatedItem : p)));
@@ -211,7 +223,13 @@ export function App() {
     if (!existing) return;
 
     if (existing.isDefaultSlot) {
-      const cleared: PhotoMemory = { ...existing, imageBlob: null, thumbnailBlob: null };
+      const cleared: PhotoMemory = {
+        ...existing,
+        imageBlob: null,
+        thumbnailBlob: null,
+        imageUrl: undefined,
+        thumbnailUrl: undefined,
+      };
       setPhotos((prev) => prev.map((p) => (p.id === id ? cleared : p)));
       void savePhotoMemory(cleared);
     } else {
@@ -233,13 +251,15 @@ export function App() {
     let idx = 0;
 
     for (let i = 0; i < updated.length && idx < processed.length; i++) {
-      if (updated[i].videoBlob === null) {
+      if (updated[i].videoBlob === null && !updated[i].videoUrl) {
         const cleanTitle = processed[idx].file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
         const nextItem: VideoMemory = {
           ...updated[i],
           title: updated[i].title || cleanTitle || 'Our Memory',
           videoBlob: processed[idx].file,
           posterBlob: processed[idx].posterBlob,
+          videoUrl: undefined,
+          posterUrl: undefined,
           durationSeconds: processed[idx].durationSeconds,
           createdAt: Date.now(),
         };
@@ -286,6 +306,8 @@ export function App() {
       ...existing,
       videoBlob: file,
       posterBlob,
+      videoUrl: undefined,
+      posterUrl: undefined,
       durationSeconds,
       createdAt: Date.now(),
     };
@@ -310,6 +332,8 @@ export function App() {
         ...existing,
         videoBlob: null,
         posterBlob: null,
+        videoUrl: undefined,
+        posterUrl: undefined,
         durationSeconds: undefined,
       };
       setVideos((prev) => prev.map((v) => (v.id === id ? cleared : v)));
@@ -402,6 +426,23 @@ export function App() {
     void removeDream(id);
   };
 
+  const handleSyncToProject = async () => {
+    if (isSyncing) return;
+    setIsSyncing(true);
+    try {
+      await syncGiftToProject(
+        { texts, photos, videos, reasons, dreams, customAudio },
+        (msg) => setSyncStatus(msg)
+      );
+      setSyncStatus('Saved to public/gift-bundle/! Ready for GitHub.');
+      triggerBurst();
+    } catch (err) {
+      setSyncStatus(err instanceof Error ? err.message : 'Sync failed.');
+    } finally {
+      setIsSyncing(false);
+    }
+  };
+
   return (
     <div className="relative min-h-screen bg-[#19060f] text-[#fff8f2]">
       <AnimatePresence>{loading && <RomanticLoader />}</AnimatePresence>
@@ -431,12 +472,30 @@ export function App() {
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
-            className="fixed top-20 right-4 left-4 z-40 mx-auto flex max-w-xl items-center justify-center gap-2 rounded-full border border-[#f8bbd0]/45 bg-[#3b0c20]/90 px-4 py-2 text-center text-xs text-[#fce4ec] shadow-xl backdrop-blur-md"
+            className="fixed top-20 right-4 left-4 z-40 mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-3 rounded-3xl border border-[#f8bbd0]/45 bg-[#3b0c20]/95 px-5 py-2.5 text-center text-xs text-[#fce4ec] shadow-xl backdrop-blur-md"
           >
-            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#f8bbd0]" />
-            <span>
-              Customize Mode: Tap any text, caption, letter, or media card to personalize. Everything saves automatically.
-            </span>
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#f8bbd0]" />
+              <span>
+                {syncStatus ||
+                  'Customize Mode: Tap any text, caption, letter, or media card to personalize.'}
+              </span>
+            </div>
+            {canSyncToProject && (
+              <button
+                type="button"
+                disabled={isSyncing}
+                onClick={handleSyncToProject}
+                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#f48fb1] to-[#e0a899] px-3.5 py-1.5 text-xs font-semibold text-[#290714] shadow transition hover:brightness-105 disabled:opacity-60"
+              >
+                {syncStatus?.startsWith('Saved') ? (
+                  <Check className="h-3.5 w-3.5" />
+                ) : (
+                  <FolderSync className={`h-3.5 w-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
+                )}
+                <span>{isSyncing ? 'Saving...' : 'Save Media to Project'}</span>
+              </button>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

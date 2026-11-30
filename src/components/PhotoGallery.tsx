@@ -27,14 +27,14 @@ interface PhotoGalleryProps {
   onRemovePhoto: (id: string) => void;
 }
 
-function useBlobUrl(blob: Blob | null): string | null {
-  const url = useMemo(() => (blob ? URL.createObjectURL(blob) : null), [blob]);
+function useMediaUrl(blob: Blob | null, fallbackUrl?: string): string | null {
+  const objectUrl = useMemo(() => (blob ? URL.createObjectURL(blob) : null), [blob]);
   useEffect(() => {
     return () => {
-      if (url) URL.revokeObjectURL(url);
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [url]);
-  return url;
+  }, [objectUrl]);
+  return objectUrl || fallbackUrl || null;
 }
 
 interface PhotoCardProps {
@@ -56,7 +56,10 @@ function PhotoCard({
   onUpdateCaption,
   onRemove,
 }: PhotoCardProps) {
-  const thumbUrl = useBlobUrl(photo.thumbnailBlob || photo.imageBlob);
+  const thumbUrl = useMediaUrl(
+    photo.thumbnailBlob || photo.imageBlob,
+    photo.thumbnailUrl || photo.imageUrl
+  );
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [editingCaption, setEditingCaption] = useState(false);
   const [captionDraft, setCaptionDraft] = useState(photo.caption);
@@ -259,13 +262,16 @@ export function PhotoGallery({
   const [lightboxCaptionEdit, setLightboxCaptionEdit] = useState(false);
   const [lightboxDraft, setLightboxDraft] = useState('');
 
-  const uploadedPhotos = useMemo(() => photos.filter((p) => p.imageBlob !== null), [photos]);
+  const uploadedPhotos = useMemo(
+    () => photos.filter((p) => p.imageBlob !== null || Boolean(p.imageUrl)),
+    [photos]
+  );
   const activeLightboxIndex = useMemo(
     () => uploadedPhotos.findIndex((p) => p.id === lightboxId),
     [uploadedPhotos, lightboxId]
   );
   const activePhoto = activeLightboxIndex >= 0 ? uploadedPhotos[activeLightboxIndex] : null;
-  const activePhotoUrl = useBlobUrl(activePhoto?.imageBlob ?? null);
+  const activePhotoUrl = useMediaUrl(activePhoto?.imageBlob ?? null, activePhoto?.imageUrl);
 
   useEffect(() => {
     if (!activePhoto) return;

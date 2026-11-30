@@ -8,6 +8,7 @@ import {
   ROMANTIC_VIDEO_PRESETS,
 } from '../data/defaults';
 import type {
+  BundledGiftManifest,
   CustomAudioData,
   DreamItem,
   GiftTexts,
@@ -114,10 +115,201 @@ export interface LoadedGiftState {
   customAudio: CustomAudioData | null;
 }
 
+async function fetchBundledManifest(): Promise<BundledGiftManifest | null> {
+  try {
+    const res = await fetch('/gift-bundle/manifest.json', { cache: 'no-store' });
+    if (!res.ok) return null;
+    return (await res.json()) as BundledGiftManifest;
+  } catch {
+    return null;
+  }
+}
+
+export async function isLocalSyncAvailable(): Promise<boolean> {
+  try {
+    const res = await fetch('/__gift-sync/ping', { cache: 'no-store' });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+function extensionFromMime(mime: string, fallback: string): string {
+  if (mime.includes('webp')) return 'webp';
+  if (mime.includes('png')) return 'png';
+  if (mime.includes('jpeg') || mime.includes('jpg')) return 'jpg';
+  if (mime.includes('mp4')) return 'mp4';
+  if (mime.includes('webm')) return 'webm';
+  if (mime.includes('quicktime')) return 'mov';
+  if (mime.includes('mpeg') || mime.includes('mp3')) return 'mp3';
+  if (mime.includes('wav')) return 'wav';
+  if (mime.includes('ogg')) return 'ogg';
+  return fallback;
+}
+
+async function resolveBlobForUpload(
+  blob: Blob | null | undefined,
+  url?: string
+): Promise<Blob | null> {
+  if (blob) return blob;
+  if (!url) return null;
+  const res = await fetch(url);
+  if (!res.ok) return null;
+  return await res.blob();
+}
+
+async function uploadBundleFile(name: string, blob: Blob): Promise<string> {
+  const res = await fetch(`/__gift-sync/file?name=${encodeURIComponent(name)}`, {
+    method: 'POST',
+    body: blob,
+  });
+  if (!res.ok) {
+    throw new Error(`Failed to save ${name}`);
+  }
+  const data = (await res.json()) as { url: string };
+  return data.url;
+}
+
+export async function syncGiftToProject(
+  state: LoadedGiftState,
+  onProgress?: (status: string) => void
+): Promise<number> {
+  onProgress?.('Preparing project bundle folder...');
+  const resetRes = await fetch('/__gift-sync/reset', { method: 'POST' });
+  if (!resetRes.ok) {
+    throw new Error('Local project sync is only available while running npm run dev.');
+  }
+
+  const bundledPhotos: BundledGiftManifest['photos'] = [];
+  for (let i = 0; i < state.photos.length; i++) {
+    const p = state.photos[i];
+    const { imageBlob, thumbnailBlob, ...rest } = p;
+    const resolvedImage = await resolveBlobForUpload(imageBlob, p.imageUrl);
+    if (!resolvedImage) {
+      bundledPhotos.push({ ...rest, imageUrl: undefined, thumbnailUrl: undefined });
+      continue;
+    }
+
+    onProgress?.(`Saving photo ${i + 1} of ${state.photos.length}...`);
+    const ext = extensionFromMime(resolvedImage.type, 'jpg');
+    const imageUrl = await uploadBundleFile(`photo-${i + 1}.${ext}`, resolvedImage);
+
+    let thumbnailUrl: string | undefined = imageUrl;
+    const resolvedThumb = await resolveBlobForUpload(thumbnailBlob, p.thumbnailUrl);
+    if (resolvedThumb) {
+      const thumbExt = extensionFromMime(resolvedThumb.type, ext);
+      thumbnailUrl = await uploadBundleFile(`photo-${i + 1}-thumb.${thumbExt}`, resolvedThumb);
+    }
+
+    bundledPhotos.push({ ...rest, imageUrl, thumbnailUrl });
+  }
+
+  const bundledVideos: BundledGiftManifest['videos'] = [];
+  for (let i = 0; i < state.videos.length; i++) {
+    const v = state.videos[i];
+    const { videoBlob, posterBlob, ...rest } = v;
+    const resolvedVideo = await resolveBlobForUpload(videoBlob, v.videoUrl);
+    if (!resolvedVideo) {
+      bundledVideos.push({ ...rest, videoUrl: undefined, posterUrl: undefined });
+      continue;
+    }
+
+    onProgress?.(`Saving video ${i + 1} of ${state.videos.length}...`);
+    const ext = extensionFromMime(resolvedVideo.type, 'mp4');
+    const videoUrl = await uploadBundleFile(`video-${i + 1}.${ext}`, resolvedVideo);
+
+    let posterUrl: string | undefined;
+    const resolvedPoster = await resolveBlobForUpload(posterBlob, v.posterUrl);
+    if (resolvedPoster) {
+      posterUrl = await uploadBundleFile(`video-${i + 1}-poster.jpg`, resolvedPoster);
+    }
+
+    bundledVideos.push({ ...rest, videoUrl, posterUrl });
+  }
+
+  let bundledAudio: BundledGiftManifest['customAudio'] = null;
+  if (state.customAudio) {
+    const resolvedAudio = await resolveBlobForUpload(
+      state.customAudio.blob,
+      state.customAudio.url
+    );
+    if (resolvedAudio) {
+      onProgress?.('Saving custom background song...');
+      const ext = extensionFromMime(resolvedAudio.type, 'mp3');
+      const url = await uploadBundleFile(`custom-audio.${ext}`, resolvedAudio);
+      bundledAudio = { name: state.customAudio.name, url };
+    }
+  }
+
+  const bundleVersion = Date.now();
+  const manifest: BundledGiftManifest = {
+    bundleVersion,
+    texts: state.texts,
+    photos: bundledPhotos,
+    videos: bundledVideos,
+    reasons: state.reasons,
+    dreams: state.dreams,
+    customAudio: bundledAudio,
+  };
+
+  onProgress?.('Writing gift manifest...');
+  const manifestRes = await fetch('/__gift-sync/manifest', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(manifest, null, 2),
+  });
+  if (!manifestRes.ok) {
+    throw new Error('Failed to write manifest.json');
+  }
+
+  await putInStore(STORES.META, bundleVersion, 'syncedBundleVersion');
+  return bundleVersion;
+}
+
 export async function loadGiftState(): Promise<LoadedGiftState> {
   try {
-    const initialized = await getMeta<boolean>('initialized_v1');
+    const [initialized, manifest] = await Promise.all([
+      getMeta<boolean>('initialized_v1'),
+      fetchBundledManifest(),
+    ]);
+
     if (!initialized) {
+      if (manifest) {
+        const seededPhotos: PhotoMemory[] = manifest.photos.map((p) => ({
+          ...p,
+          imageBlob: null,
+          thumbnailBlob: null,
+        }));
+        const seededVideos: VideoMemory[] = manifest.videos.map((v) => ({
+          ...v,
+          videoBlob: null,
+          posterBlob: null,
+        }));
+        const seededAudio: CustomAudioData | null = manifest.customAudio
+          ? { name: manifest.customAudio.name, url: manifest.customAudio.url }
+          : null;
+
+        await Promise.all([
+          putInStore(STORES.META, manifest.texts, 'texts'),
+          ...seededPhotos.map((p) => putInStore(STORES.PHOTOS, p)),
+          ...seededVideos.map((v) => putInStore(STORES.VIDEOS, v)),
+          ...manifest.reasons.map((r) => putInStore(STORES.REASONS, r)),
+          ...manifest.dreams.map((d) => putInStore(STORES.DREAMS, d)),
+          ...(seededAudio ? [putInStore(STORES.META, seededAudio, 'customAudio')] : []),
+          putInStore(STORES.META, manifest.bundleVersion, 'syncedBundleVersion'),
+          putInStore(STORES.META, true, 'initialized_v1'),
+        ]);
+
+        return {
+          texts: { ...DEFAULT_TEXTS, ...manifest.texts },
+          photos: seededPhotos.sort((a, b) => a.order - b.order),
+          videos: seededVideos.sort((a, b) => a.order - b.order),
+          reasons: manifest.reasons.sort((a, b) => a.order - b.order),
+          dreams: manifest.dreams.sort((a, b) => a.order - b.order),
+          customAudio: seededAudio,
+        };
+      }
+
       await Promise.all([
         putInStore(STORES.META, DEFAULT_TEXTS, 'texts'),
         ...DEFAULT_PHOTO_SLOTS.map((p) => putInStore(STORES.PHOTOS, p)),

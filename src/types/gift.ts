@@ -4,6 +4,8 @@ export interface PhotoMemory {
   dateLabel?: string;
   imageBlob: Blob | null;
   thumbnailBlob: Blob | null;
+  imageUrl?: string;
+  thumbnailUrl?: string;
   isDefaultSlot?: boolean;
   createdAt: number;
   order: number;
@@ -15,6 +17,8 @@ export interface VideoMemory {
   description: string;
   videoBlob: Blob | null;
   posterBlob: Blob | null;
+  videoUrl?: string;
+  posterUrl?: string;
   durationSeconds?: number;
   isDefaultSlot?: boolean;
   createdAt: number;
@@ -65,5 +69,16 @@ export interface GiftTexts {
 
 export interface CustomAudioData {
   name: string;
-  blob: Blob;
+  blob?: Blob;
+  url?: string;
+}
+
+export interface BundledGiftManifest {
+  bundleVersion: number;
+  texts: GiftTexts;
+  photos: Array<Omit<PhotoMemory, 'imageBlob' | 'thumbnailBlob'>>;
+  videos: Array<Omit<VideoMemory, 'videoBlob' | 'posterBlob'>>;
+  reasons: LoveReason[];
+  dreams: DreamItem[];
+  customAudio: { name: string; url: string } | null;
 }
