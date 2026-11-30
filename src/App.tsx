@@ -443,6 +443,11 @@ export function App() {
     }
   };
 
+  const hasLocalMediaBlobs =
+    photos.some((p) => p.imageBlob !== null) ||
+    videos.some((v) => v.videoBlob !== null) ||
+    Boolean(customAudio?.blob);
+
   return (
     <div className="relative min-h-screen bg-[#19060f] text-[#fff8f2]">
       <AnimatePresence>{loading && <RomanticLoader />}</AnimatePresence>
@@ -584,6 +589,33 @@ export function App() {
       </AnimatePresence>
 
       {openedSurprise && <BackToTop />}
+
+      {/* Local Dev Helper Pill (only appears in npm run dev when local browser media can be synced to public/gift-bundle/) */}
+      <AnimatePresence>
+        {openedSurprise && canSyncToProject && !editMode && (hasLocalMediaBlobs || syncStatus) && (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 16 }}
+            className="fixed bottom-5 left-5 z-40 flex max-w-sm items-center gap-2.5 rounded-full border border-[#f8bbd0]/45 bg-[#2a0817]/90 px-4 py-2 text-xs text-[#fce4ec] shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-xl"
+          >
+            {syncStatus && <span className="truncate max-w-[190px]">{syncStatus}</span>}
+            <button
+              type="button"
+              disabled={isSyncing}
+              onClick={handleSyncToProject}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#f48fb1] to-[#e0a899] px-3.5 py-1.5 text-xs font-semibold text-[#290714] shadow transition hover:brightness-105 disabled:opacity-60"
+            >
+              {syncStatus?.startsWith('Saved') ? (
+                <Check className="h-3.5 w-3.5" />
+              ) : (
+                <FolderSync className={`h-3.5 w-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
+              )}
+              <span>{isSyncing ? 'Saving...' : 'Save Media to Project'}</span>
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
